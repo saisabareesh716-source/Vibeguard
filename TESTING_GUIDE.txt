@@ -1,0 +1,11 @@
+VIBEGUARD TESTING GUIDE
+1. Normal Operation:
+   Enter 0.05 0.05 1.00 -> Delta = 0.10 g (< 0.58) -> Hit 0/2, Motor 1 stays ON.
+2. Single Light Tap:
+   Enter 0.40 0.30 1.00 -> Delta = 0.70 g (>= 0.58) -> Hit 1/2.
+   Next enter 0.02 0.02 1.00 -> Delta = 0.04 g -> Hit resets to 0/2.
+3. Double Shock Failover:
+   Enter 0.40 0.30 1.00 twice in a row -> Hit 2/2 -> FAILOVER triggered!
+   Motor 1 OFF, Backup Motor 2 ON, Red LED ON, Buzzer ON.
+4. Manual Reset:
+   Select Option 6 -> Clears latched fault, restores Motor 1.

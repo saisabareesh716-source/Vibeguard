@@ -1,0 +1,5 @@
+threshold=0.58
+requiredHits=2
+baseX=0.00
+baseY=0.00
+baseZ=1.00

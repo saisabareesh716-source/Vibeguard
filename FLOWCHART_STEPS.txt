@@ -1,0 +1,10 @@
+VIBEGUARD SYSTEM FLOWCHART STEPS
+1. Power ON & initialize ESP32 I2C (D21/D22), Relays (D26/D27), LEDs (D32/D33), Buzzer (D25).
+2. Configure MPU6050 (0x68) with 21 Hz hardware DLPF (0x1A -> 0x04).
+3. Calibrate stationary baseline (baseX, baseY, baseZ).
+4. Start Primary Motor 1 (Green LED ON, Backup Motor 2 OFF).
+5. Continuously read Ax, Ay, Az and compute Manhattan deviation:
+   Delta = |Ax - baseX| + |Ay - baseY| + |Az - baseZ|
+6. If Delta >= 0.58 g -> increment hitCount. Else -> reset hitCount = 0.
+7. If hitCount >= 2 -> latch fault: M1 OFF, M2 ON, Red LED ON, Buzzer ON, log event.
+8. Operator presses manual EN Reset -> recalibrate baseline & restore Motor 1.

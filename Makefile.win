@@ -1,0 +1,45 @@
+# Project: VibeGuard
+# Makefile for Dev-C++ / MinGW GCC
+
+CC      = gcc
+OBJ     = main.o config.o sensor.o failover.o relay.o search.o utility.o gui.o
+LINKOBJ = main.o config.o sensor.o failover.o relay.o search.o utility.o gui.o
+LIBS    = -lm
+INCS    =
+BIN     = VibeGuard.exe
+CFLAGS  = $(INCS) -Wall -O2
+RM      = rm -f
+
+.PHONY: all all-before all-after clean
+
+all: all-before $(BIN) all-after
+
+clean:
+	${RM} $(OBJ) $(BIN)
+
+$(BIN): $(OBJ)
+	$(CC) $(LINKOBJ) -o $(BIN) $(LIBS)
+
+main.o: main.c vibeguard.h
+	$(CC) -c main.c -o main.o $(CFLAGS)
+
+config.o: config.c vibeguard.h
+	$(CC) -c config.c -o config.o $(CFLAGS)
+
+sensor.o: sensor.c vibeguard.h
+	$(CC) -c sensor.c -o sensor.o $(CFLAGS)
+
+failover.o: failover.c vibeguard.h
+	$(CC) -c failover.c -o failover.o $(CFLAGS)
+
+relay.o: relay.c vibeguard.h
+	$(CC) -c relay.c -o relay.o $(CFLAGS)
+
+search.o: search.c vibeguard.h
+	$(CC) -c search.c -o search.o $(CFLAGS)
+
+utility.o: utility.c vibeguard.h
+	$(CC) -c utility.c -o utility.o $(CFLAGS)
+
+gui.o: gui.c vibeguard.h
+	$(CC) -c gui.c -o gui.o $(CFLAGS)

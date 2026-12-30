@@ -1,0 +1,6 @@
+TEAM JARVIS MODULE ALLOCATION
+- Seyedhadhul Aafiya .M (26ec289): main.c, vibeguard.h
+- Sasivel.K             (26ad145): sensor.c, config.c
+- Shasmitha.S.L         (26cs353): failover.c, relay.c
+- Parveetha Mariswamy.PM(26cb032): gui.c, utility.c
+- Saisabareesh.V        (26cs316): search.c, documentation & testing
